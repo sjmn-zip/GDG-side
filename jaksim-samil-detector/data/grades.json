@@ -1,0 +1,7 @@
+[
+  { "maxHours": 6, "name": "작심삼분", "comment": "새해 카운트다운보다 빨랐습니다." },
+  { "maxHours": 24, "name": "작심하루", "comment": "떡국 소화 전에 끝났습니다." },
+  { "maxHours": 72, "name": "정통 작심삼일", "comment": "전통을 정확히 계승했습니다." },
+  { "maxHours": 168, "name": "작심일주", "comment": "주변의 평균을 올리셨습니다." },
+  { "maxHours": 240, "name": "돌연변이", "comment": "판독기가 당황했습니다." }
+]
