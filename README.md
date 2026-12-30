@@ -8,7 +8,7 @@
 | 역할 | 담당 | 파일 |
 |---|---|---|
 | A (@sjmn-zip) | AI 프롬프트, 등급 이름, 비상용 사유 | `lib/prompt.js`, `data/grades.json`, `data/reasons.json` |
-| D (@MichaelHasTaken) | 화면 전환, 포기 시각 계산, AI 호출, 배포 |  |
+| D (@MichaelHasTaken) | 화면 전환, 포기 시각 계산, AI 호출, 배포 | `api/judge.js`, `lib/quit-time.js`, `lib/gemini.js`, `app.js`, `index.html` (임시 화면) |
 
 ## 동작 흐름
 
@@ -58,3 +58,28 @@ buildUserMessage(goal, profile, quitTime);
 - 사유는 20자, 한마디는 30자 이내
 - 정중한 공문서체로 약 올리기, 사람이 아닌 습관·상황을 겨냥
 - 외모·체형·건강 상태 비하 금지
+
+## 결과 데이터 형식
+
+기능(D)이 화면(C)에 넘기는 값입니다. C는 아래 예시로 화면을 먼저 만들 수 있습니다.
+
+```json
+{
+  "quitTime": "1월 4일(월) 오후 11시 12분",
+  "grade": "작심일주",
+  "reason": "나스닥 개장 기다리다 포기",
+  "basis": "저녁형 + 해외 주식 관심",
+  "comment": "헬스장 사장님이 감사 인사를 전해 오셨습니다."
+}
+```
+
+| key | 내용 | 만드는 곳 | AI 실패 시 |
+|---|---|---|---|
+| `quitTime` | 포기 예정 시각 (요일 포함) | D의 코드 | 동일 |
+| `grade` | 등급 이름 | D의 코드 (`grades.json`의 `name`) | 동일 |
+| `reason` | 포기 사유, 20자 이내 | Gemini | `reasons.json`에서 하나 선택 |
+| `basis` | 판독 근거, 30자 이내 | Gemini | 빈 문자열 |
+| `comment` | 한마디, 30자 이내 | Gemini | `grades.json`의 `comment` |
+
+- `basis`는 성향을 입력하지 않으면 빈 문자열이므로, 화면에서는 값이 있을 때만 표시
+- `quitTime`은 Gemini를 호출하기 전에 계산해 `buildUserMessage(goal, profile, quitTime)`에 전달
