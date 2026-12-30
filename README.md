@@ -51,11 +51,7 @@ buildUserMessage(goal, profile, quitTime);
 
 **`data/reasons.json`**: 문자열 배열입니다. AI 호출이 실패하면 여기서 하나를 골라 `reason`으로 씁니다.
 
-## 작업 방식
 
-- 브랜치는 A가 `a/작업내용`, D가 `d/작업내용`으로 만들고 PR로 `main`에 합칩니다.
-- 각자 자기 파일만 수정합니다. 상대 파일을 고쳐야 하면 PR에 이유를 남깁니다.
-- API 키는 `.env.local`과 Vercel 환경변수에만 두고 커밋하지 않습니다.
 
 ## 문구 작성 규칙 (A)
 
