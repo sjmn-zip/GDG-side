@@ -8,7 +8,7 @@
 | 역할 | 담당 | 파일 |
 |---|---|---|
 | A (@sjmn-zip) | AI 프롬프트, 등급 이름, 비상용 사유 | `lib/prompt.js`, `data/grades.json`, `data/reasons.json` |
-| D (@MichaelHasTaken) | 화면 전환, 포기 시각 계산, AI 호출, 배포 | `js/`, `api/` |
+| D (@MichaelHasTaken) | 화면 전환, 포기 시각 계산, AI 호출, 배포 |  |
 
 ## 동작 흐름
 
