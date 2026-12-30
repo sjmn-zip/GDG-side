@@ -36,7 +36,7 @@ export async function POST(request) {
   const seed = hashSeed(`${goal}\n${profile}`);
   const { hours, quitAt } = calcQuitTime(seed, grades.at(-1).maxHours);
   const quitTime = formatQuitTime(quitAt);
-  const grade = grades.find((item) => hours <= item.maxHours);
+  const grade = grades.find((item) => hours < item.maxHours);
 
   let text;
   try {
