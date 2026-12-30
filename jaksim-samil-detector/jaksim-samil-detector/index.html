@@ -1,0 +1,58 @@
+<!doctype html>
+<!-- 임시 화면: C의 화면이 나오면 교체합니다.
+     app.js가 쓰는 data-screen과 id만 그대로 남겨 두면 기능이 이어집니다. -->
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>작심삼일 판독기</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body { max-width: 32rem; margin: 0 auto; padding: 2rem 1rem; font: 1rem/1.6 system-ui, sans-serif; }
+      label { display: block; margin-top: 1rem; }
+      input, textarea { box-sizing: border-box; width: 100%; padding: 0.5rem; font: inherit; }
+      button { margin-top: 1rem; padding: 0.5rem 1rem; font: inherit; }
+      dt { margin-top: 1rem; font-weight: bold; }
+      dd { margin: 0; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <h1>작심삼일 판독기</h1>
+
+    <section data-screen="input">
+      <form id="goal-form">
+        <label for="goal">새해 목표</label>
+        <input id="goal" maxlength="100" placeholder="예: 헬스" required />
+        <label for="profile">나는 어떤 사람인가요? (선택)</label>
+        <textarea id="profile" maxlength="300" rows="3" placeholder="예: 저녁형 인간, 야식 좋아함"></textarea>
+        <button type="submit">판독하기</button>
+        <p id="error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <section data-screen="loading" hidden>
+      <p role="status">판독 중입니다…</p>
+    </section>
+
+    <section data-screen="result" hidden>
+      <dl>
+        <dt>포기 예정 시각</dt>
+        <dd id="quitTime"></dd>
+        <dt>등급</dt>
+        <dd id="grade"></dd>
+        <dt>사유</dt>
+        <dd id="reason"></dd>
+        <div id="basis-row">
+          <dt>판독 근거</dt>
+          <dd id="basis"></dd>
+        </div>
+        <dt>판독관 한마디</dt>
+        <dd id="comment"></dd>
+      </dl>
+      <button id="retry" type="button">다른 목표 판독하기</button>
+    </section>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
