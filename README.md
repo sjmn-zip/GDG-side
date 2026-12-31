@@ -31,6 +31,7 @@ import { SYSTEM_PROMPT, buildUserMessage } from "../lib/prompt.js";
 buildUserMessage(goal, profile, quitTime);
 // quitTime 형식: "1월 4일(월) 오후 11시 12분"
 // profile이 비어 있으면 "(없음)"으로 처리됨
+// 목표에 "진짜", "이번엔", "꼭", "매일", 느낌표 남발이 있으면 [짚을 표현]으로 함께 전달됨
 ```
 
 **AI 응답** (Gemini `responseSchema`에 세 필드 모두 지정)
@@ -58,6 +59,8 @@ buildUserMessage(goal, profile, quitTime);
 - 사유는 20자, 한마디는 30자 이내
 - 정중한 공문서체로 약 올리기, 사람이 아닌 습관·상황을 겨냥
 - 외모·체형·건강 상태 비하 금지
+
+프롬프트 버전별 테스트 기록은 [`docs/prompt-tests`](docs/prompt-tests)에 있습니다.
 
 ## 결과 데이터 형식
 
