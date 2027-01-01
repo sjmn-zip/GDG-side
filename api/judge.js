@@ -3,7 +3,7 @@
 // 출력: { quitTime, grade, reason, basis, comment } (형식은 README 참고)
 
 import { readFileSync } from "node:fs";
-import { askGemini } from "../lib/gemini.js";
+import { REJECTED, askGemini } from "../lib/gemini.js";
 import { calcQuitTime, formatQuitTime, hashSeed } from "../lib/quit-time.js";
 
 const grades = JSON.parse(readFileSync(new URL("../data/grades.json", import.meta.url), "utf8"));
@@ -46,5 +46,9 @@ export async function POST(request) {
     text = { reason: reasons[seed % reasons.length], basis: "", comment: grade.comment };
   }
 
+  // 거절된 목표에는 포기 시각과 등급을 주지 않는다.
+  if (text.reason === REJECTED) {
+    return Response.json({ quitTime: "", grade: "", ...text });
+  }
   return Response.json({ quitTime, grade: grade.name, ...text });
 }
