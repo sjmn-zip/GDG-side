@@ -82,4 +82,6 @@ buildUserMessage(goal, profile, quitTime);
 | `comment` | 한마디, 30자 이내 | Gemini | `grades.json`의 `comment` |
 
 - `basis`는 성향을 입력하지 않으면 빈 문자열이므로, 화면에서는 값이 있을 때만 표시
+- `reason`이 "판독 불가"이면 `quitTime`과 `grade`도 빈 문자열이므로, 마찬가지로 값이 있을 때만 표시
+- `reason` 20자나 `comment` 30자를 넘으면 한 번만 다시 만들고, 또 넘으면 AI 실패로 처리 ("판독 불가"는 예외)
 - `quitTime`은 Gemini를 호출하기 전에 계산해 `buildUserMessage(goal, profile, quitTime)`에 전달
